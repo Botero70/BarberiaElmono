@@ -1,0 +1,15 @@
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\ApplicationBarberiaelmono.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\controller\ClienteController.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\dto\ClienteDTO.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\entity\cliente.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\repository\ClienteRepository.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\ActualizarCliente.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\BasesDeDatos.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\Clientes.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\EliminarCliente.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\EliminarColumnaNombre.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\Entity.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\InsertarCliente.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\Table.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\TestClientes.java
+C:\ProyectosJava\com.barberiaelmo\src\main\java\com\barberiaelmono\service\VerificarYAgregarColumna.java
