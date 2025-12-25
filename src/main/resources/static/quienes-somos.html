@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quiénes Somos - Barbería El Mono</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #FFD700;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #FFD700;
+            font-size: 3.5em;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            color: #E0E0E0;
+            font-size: 1.3em;
+            margin-bottom: 3rem;
+        }
+
+        .content {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 2rem;
+        }
+
+        .section {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 3rem;
+            margin-bottom: 3rem;
+            backdrop-filter: blur(10px);
+        }
+
+        .section h2 {
+            color: #FFD700;
+            font-size: 2.5em;
+            margin-bottom: 2rem;
+            text-align: center;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .section p {
+            color: #E0E0E0;
+            line-height: 1.8;
+            font-size: 1.1em;
+            margin-bottom: 1.5rem;
+        }
+
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .team-member {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .team-member:hover {
+            background: rgba(255, 215, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .team-member h3 {
+            color: #FFD700;
+            font-size: 1.5em;
+            margin-bottom: 1rem;
+        }
+
+        .team-member p {
+            color: #E0E0E0;
+            margin-bottom: 0.5rem;
+        }
+
+        .values-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+
+        .value-card {
+            background: rgba(255, 215, 0, 0.1);
+            border: 1px solid rgba(255, 215, 0, 0.3);
+            border-radius: 15px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+        }
+
+        .value-card:hover {
+            background: rgba(255, 215, 0, 0.15);
+            transform: translateY(-5px);
+        }
+
+        .value-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+
+        .value-card h3 {
+            color: #FFD700;
+            font-size: 1.3em;
+            margin-bottom: 1rem;
+        }
+
+        .value-card p {
+            color: #E0E0E0;
+            line-height: 1.6;
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #FFD700;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 2px solid #FFD700;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .footer-section h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.3em;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #E0E0E0;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">💈 Barbería El Mono</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html">Iniciar Sesión</a></li>
+                <li><a href="registro.html">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h1>👥 Quiénes Somos</h1>
+        <p>Conoce la historia y el equipo detrás de Barbería El Mono</p>
+    </main>
+
+    <div class="content">
+        <div class="section">
+            <h2>🏛️ Nuestra Historia</h2>
+            <p>Barbería El Mono nació en 2015 con la visión de revivir la tradición del barbero clásico, combinándola con las técnicas más modernas y tendencias actuales. Desde nuestros inicios, nos hemos comprometido a ofrecer una experiencia única que va más allá de un simple corte de cabello.</p>
+            
+            <p>Nuestro nombre "El Mono" proviene de la destreza y agilidad que caracteriza a nuestros barberos, quienes con años de experiencia y pasión por su oficio, han perfeccionado cada técnica para brindar el mejor servicio a nuestros clientes.</p>
+            
+            <p>Hoy en día, somos reconocidos como una de las barberías más prestigiosas de la ciudad, gracias a nuestro compromiso con la calidad, la innovación y la satisfacción del cliente.</p>
+        </div>
+
+        <div class="section">
+            <h2>👨‍💼 Nuestro Equipo</h2>
+            <div class="team-grid">
+                <div class="team-member">
+                    <h3>Carlos "El Mono" Rodríguez</h3>
+                    <p><strong>Fundador y Barbero Principal</strong></p>
+                    <p>15 años de experiencia en el arte del barbero. Especialista en cortes clásicos y afeitado con navaja.</p>
+                </div>
+                <div class="team-member">
+                    <h3>Miguel Torres</h3>
+                    <p><strong>Barbero Senior</strong></p>
+                    <p>Especialista en cortes modernos y tendencias. Experto en coloración y tratamientos capilares.</p>
+                </div>
+                <div class="team-member">
+                    <h3>Ana García</h3>
+                    <p><strong>Estilista Profesional</strong></p>
+                    <p>Especializada en tratamientos capilares y cuidado del cabello. Certificada en técnicas avanzadas.</p>
+                </div>
+                <div class="team-member">
+                    <h3>Luis "El Artista" Mendoza</h3>
+                    <p><strong>Barbero Junior</strong></p>
+                    <p>Joven talento con gran pasión por el oficio. Especialista en cortes creativos y diseños únicos.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>⭐ Nuestros Valores</h2>
+            <div class="values-grid">
+                <div class="value-card">
+                    <div class="value-icon">🎯</div>
+                    <h3>Excelencia</h3>
+                    <p>Nos esforzamos por superar las expectativas de nuestros clientes en cada servicio que ofrecemos.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">🤝</div>
+                    <h3>Confianza</h3>
+                    <p>Construimos relaciones duraderas basadas en la confianza y la satisfacción del cliente.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">✨</div>
+                    <h3>Innovación</h3>
+                    <p>Mantenemos actualizadas nuestras técnicas y servicios con las últimas tendencias del mercado.</p>
+                </div>
+                <div class="value-card">
+                    <div class="value-icon">❤️</div>
+                    <h3>Pasión</h3>
+                    <p>Amamos lo que hacemos y transmitimos esa pasión en cada interacción con nuestros clientes.</p>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <h2>🏆 Nuestros Logros</h2>
+            <p>• <strong>2023:</strong> Reconocidos como "Mejor Barbería del Año" por la Asociación de Estilistas Profesionales</p>
+            <p>• <strong>2022:</strong> Certificación Internacional en Técnicas de Barbero Avanzadas</p>
+            <p>• <strong>2021:</strong> Premio a la "Excelencia en Servicio al Cliente"</p>
+            <p>• <strong>2020:</strong> Inauguración de nuestra segunda sucursal</p>
+            <p>• <strong>2019:</strong> Participación en el Concurso Nacional de Barberos (2do lugar)</p>
+            <p>• <strong>2018:</strong> Certificación en Técnicas de Afeitado Clásico</p>
+        </div>
+    </div>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>📍 Dirección</h3>
+                <p>Calle Principal #123<br>
+                Centro Comercial Plaza Dorada<br>
+                Ciudad, Estado 12345</p>
+            </div>
+            <div class="footer-section">
+                <h3>📞 Contacto</h3>
+                <p>Tel: (555) 123-4567<br>
+                Email: info@barberiaelmono.com<br>
+                WhatsApp: +1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>🕒 Horarios</h3>
+                <p>Lunes - Viernes: 9:00 AM - 8:00 PM<br>
+                Sábados: 8:00 AM - 6:00 PM<br>
+                Domingos: 10:00 AM - 4:00 PM</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+

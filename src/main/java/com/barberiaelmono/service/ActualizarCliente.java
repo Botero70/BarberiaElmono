@@ -15,15 +15,17 @@ public class ActualizarCliente {
     @Autowired
     private ClienteRepository clienteRepository;
 
-    public String registrar(String nombre, String telefono) {
+    public String registrar(String nombre, String telefono, String correo, String contraseña) {
         Cliente nuevo = new Cliente();
         nuevo.setNombre(nombre);
         nuevo.setTelefono(telefono);
+        nuevo.setCorreo(correo);
+        nuevo.setContraseña(contraseña);
         clienteRepository.save(nuevo);
         return "✅ Cliente registrado correctamente.";
     }
 
-    public String actualizar(Integer id, String nombre, String nuevoTelefono) {
+    public String actualizar(String id, String nombre, String nuevoTelefono) {
         Optional<Cliente> clienteOpt = clienteRepository.findById(id);
 
         if (clienteOpt.isPresent()) {
@@ -42,4 +44,8 @@ public class ActualizarCliente {
                 .map(ClienteDTO::desdeEntidad)
                 .toList();
     }
-} 
+
+    public void eliminar(String id) {
+        clienteRepository.deleteById(id);
+    }
+}

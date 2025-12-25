@@ -46,7 +46,7 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"nombre\": \"Nuevo Cliente\",\n    \"telefono\": \"3001234567\"\n}"
+					"raw": "{\n    \"nombre\": \"Juan Pérez\",\n    \"telefono\": \"3001234567\",\n    \"correo\": \"juan.perez@email.com\",\n    \"contraseña\": \"123456\"\n}"
 				},
 				"url": {
 					"raw": "http://localhost:8081/api/clientes",
@@ -69,8 +69,22 @@
 				],
 				"body": {
 					"mode": "raw",
-					"raw": "{\n    \"nombre\": \"Cliente Actualizado\",\n    \"telefono\": \"3109876543\"\n}"
+					"raw": "{\n    \"nombre\": \"Juan Pérez Actualizado\",\n    \"telefono\": \"3109876543\",\n    \"correo\": \"juan.actualizado@email.com\",\n    \"contraseña\": \"654321\"\n}"
 				},
+				"url": {
+					"raw": "http://localhost:8081/api/clientes/1",
+					"protocol": "http",
+					"host": ["localhost"],
+					"port": "8081",
+					"path": ["api", "clientes", "1"]
+				}
+			}
+		},
+		{
+			"name": "Eliminar Cliente",
+			"request": {
+				"method": "DELETE",
+				"header": [],
 				"url": {
 					"raw": "http://localhost:8081/api/clientes/1",
 					"protocol": "http",

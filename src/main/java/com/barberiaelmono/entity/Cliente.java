@@ -1,36 +1,48 @@
 package com.barberiaelmono.entity;
 
-import jakarta.persistence.*;
+import org.springframework.data.annotation.Id;
+import org.springframework.data.mongodb.core.mapping.Document;
+import org.springframework.data.mongodb.core.mapping.Field;
 
-@Entity
-@Table(name = "cliente")
+@Document(collection = "cliente")
 public class Cliente {
 
     @Id
-    @GeneratedValue(strategy = GenerationType.IDENTITY)
-    private Integer id;
+    private String id;
 
-    @Column(nullable = false)
+    @Field("nombre")
     private String nombre;
 
-    @Column(length = 15)
+    @Field("correo")
+    private String correo;
+
+    @Field("contraseña")
+    private String contraseña;
+
+    @Field("telefono")
     private String telefono;
 
-    // Constructor vacío requerido por JPA
     public Cliente() {}
 
-    // Constructor útil para pruebas o inserciones
-    public Cliente(String nombre, String telefono) {
+    public Cliente(String nombre, String correo, String contraseña) {
         this.nombre = nombre;
-        this.telefono = telefono;
+        this.correo = correo;
+        this.contraseña = contraseña;
     }
 
     // Getters y setters
-    public Integer getId() { return id; }
+    public String getId() { return id; }
+    public void setId(String id) { this.id = id; }
 
     public String getNombre() { return nombre; }
     public void setNombre(String nombre) { this.nombre = nombre; }
 
+    public String getCorreo() { return correo; }
+    public void setCorreo(String correo) { this.correo = correo; }
+
+    public String getContraseña() { return contraseña; }
+    public void setContraseña(String contraseña) { this.contraseña = contraseña; }
+
     public String getTelefono() { return telefono; }
     public void setTelefono(String telefono) { this.telefono = telefono; }
-} 
+}

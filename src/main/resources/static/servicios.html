@@ -1,0 +1,282 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Servicios - Barbería El Mono</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            min-height: 100vh;
+            margin: 0;
+            padding: 0;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #FFD700;
+            padding: 1rem 0;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+        }
+
+        .nav {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 2rem;
+        }
+
+        .logo {
+            font-size: 2rem;
+            font-weight: bold;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .nav-links {
+            display: flex;
+            list-style: none;
+            gap: 2rem;
+        }
+
+        .nav-links a {
+            color: #FFD700;
+            text-decoration: none;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            padding: 0.5rem 1rem;
+            border-radius: 8px;
+        }
+
+        .nav-links a:hover {
+            background: rgba(255, 215, 0, 0.2);
+            transform: translateY(-2px);
+        }
+
+        .hero {
+            padding: 4rem 2rem;
+            text-align: center;
+        }
+
+        .hero h1 {
+            color: #FFD700;
+            font-size: 3.5em;
+            margin-bottom: 1rem;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .hero p {
+            color: #E0E0E0;
+            font-size: 1.3em;
+            margin-bottom: 3rem;
+        }
+
+        .services-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .service-card {
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.1) 0%, rgba(255, 215, 0, 0.05) 100%);
+            border: 2px solid #FFD700;
+            border-radius: 20px;
+            padding: 2rem;
+            text-align: center;
+            transition: all 0.3s ease;
+            backdrop-filter: blur(10px);
+        }
+
+        .service-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(255, 215, 0, 0.3);
+            background: linear-gradient(135deg, rgba(255, 215, 0, 0.15) 0%, rgba(255, 215, 0, 0.1) 100%);
+        }
+
+        .service-icon {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card h3 {
+            color: #FFD700;
+            font-size: 1.8em;
+            margin-bottom: 1rem;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.5);
+        }
+
+        .service-card p {
+            color: #E0E0E0;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .service-price {
+            color: #FFD700;
+            font-size: 1.5em;
+            font-weight: bold;
+            margin-bottom: 1rem;
+        }
+
+        .btn {
+            display: inline-block;
+            padding: 12px 24px;
+            background: linear-gradient(135deg, #FFD700 0%, #FFA500 100%);
+            color: #1a1a1a;
+            text-decoration: none;
+            border-radius: 12px;
+            font-size: 16px;
+            font-weight: 700;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(255, 215, 0, 0.3);
+            border: 2px solid transparent;
+        }
+
+        .btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px rgba(255, 215, 0, 0.5);
+            background: linear-gradient(135deg, #FFA500 0%, #FFD700 100%);
+        }
+
+        .footer {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #FFD700;
+            padding: 2rem 0;
+            text-align: center;
+            border-top: 2px solid #FFD700;
+            margin-top: 4rem;
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+            padding: 0 2rem;
+        }
+
+        .footer-section h3 {
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-size: 1.3em;
+        }
+
+        .footer-section p, .footer-section a {
+            color: #E0E0E0;
+            text-decoration: none;
+            line-height: 1.6;
+        }
+
+        .footer-section a:hover {
+            color: #FFD700;
+        }
+    </style>
+</head>
+<body>
+    <header class="header">
+        <nav class="nav">
+            <div class="logo">💈 Barbería El Mono</div>
+            <ul class="nav-links">
+                <li><a href="index.html">Inicio</a></li>
+                <li><a href="servicios.html">Servicios</a></li>
+                <li><a href="quienes-somos.html">Quiénes Somos</a></li>
+                <li><a href="contacto.html">Contacto</a></li>
+                <li><a href="login.html">Iniciar Sesión</a></li>
+                <li><a href="registro.html">Registrarse</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <main class="hero">
+        <h1>🌟 Nuestros Servicios</h1>
+        <p>Descubre la gama completa de servicios profesionales que ofrecemos</p>
+
+        <div class="services-grid">
+            <div class="service-card">
+                <div class="service-icon">💇‍♂️</div>
+                <h3>Cortes de Cabello</h3>
+                <p>Estilos clásicos y modernos adaptados a tu personalidad. Desde cortes tradicionales hasta las últimas tendencias.</p>
+                <div class="service-price">Desde $25</div>
+                <a href="login.html" class="btn">Reservar Cita</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🧔‍♂️</div>
+                <h3>Barba y Bigote</h3>
+                <p>Diseño, recorte y mantenimiento profesional de barba. Perfeccionamos cada detalle para un look impecable.</p>
+                <div class="service-price">Desde $20</div>
+                <a href="login.html" class="btn">Reservar Cita</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✂️</div>
+                <h3>Tintes y Coloración</h3>
+                <p>Transforma tu look con nuestros tintes profesionales. Colores naturales o atrevidos, tú decides.</p>
+                <div class="service-price">Desde $45</div>
+                <a href="login.html" class="btn">Reservar Cita</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">💆‍♂️</div>
+                <h3>Tratamientos Capilares</h3>
+                <p>Cuidado especializado para tu cabello. Hidratación, nutrición y reparación profunda.</p>
+                <div class="service-price">Desde $35</div>
+                <a href="login.html" class="btn">Reservar Cita</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">🪒</div>
+                <h3>Afeitado Clásico</h3>
+                <p>La experiencia tradicional del afeitado con navaja. Calor, espuma y precisión para una piel perfecta.</p>
+                <div class="service-price">Desde $30</div>
+                <a href="login.html" class="btn">Reservar Cita</a>
+            </div>
+
+            <div class="service-card">
+                <div class="service-icon">✨</div>
+                <h3>Paquete Completo</h3>
+                <p>Corte + Barba + Tratamiento. La experiencia completa para un look renovado y profesional.</p>
+                <div class="service-price">$75</div>
+                <a href="login.html" class="btn">Reservar Cita</a>
+            </div>
+        </div>
+    </main>
+
+    <footer class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <h3>📍 Dirección</h3>
+                <p>Calle Principal #123<br>
+                Centro Comercial Plaza Dorada<br>
+                Ciudad, Estado 12345</p>
+            </div>
+            <div class="footer-section">
+                <h3>📞 Contacto</h3>
+                <p>Tel: (555) 123-4567<br>
+                Email: info@barberiaelmono.com<br>
+                WhatsApp: +1 (555) 123-4567</p>
+            </div>
+            <div class="footer-section">
+                <h3>🕒 Horarios</h3>
+                <p>Lunes - Viernes: 9:00 AM - 8:00 PM<br>
+                Sábados: 8:00 AM - 6:00 PM<br>
+                Domingos: 10:00 AM - 4:00 PM</p>
+            </div>
+        </div>
+    </footer>
+</body>
+</html>
+
+

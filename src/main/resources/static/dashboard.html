@@ -1,0 +1,642 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Dashboard - Barbería El Mono</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 50%, #1a1a1a 100%);
+            min-height: 100vh;
+        }
+
+        .header {
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #FFD700;
+            padding: 1rem 2rem;
+            box-shadow: 0 4px 20px rgba(255, 215, 0, 0.3);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: #FFD700;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+
+        .user-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .user-role {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+
+        .logout-btn {
+            background: #dc3545;
+            color: white;
+            border: none;
+            padding: 0.5rem 1rem;
+            border-radius: 5px;
+            cursor: pointer;
+            transition: background 0.3s;
+        }
+
+        .logout-btn:hover {
+            background: #c82333;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        .dashboard-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .card {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            transition: transform 0.3s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-5px);
+        }
+
+        .card h3 {
+            color: #333;
+            margin-bottom: 1rem;
+            font-size: 1.3rem;
+        }
+
+        .stats {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .stat-number {
+            font-size: 2rem;
+            font-weight: bold;
+            color: #667eea;
+        }
+
+        .stat-label {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            transition: transform 0.2s ease;
+            text-decoration: none;
+            display: inline-block;
+            text-align: center;
+        }
+
+        .btn:hover {
+            transform: translateY(-2px);
+        }
+
+        .btn-secondary {
+            background: linear-gradient(135deg, #28a745 0%, #20c997 100%);
+        }
+
+        .btn-danger {
+            background: linear-gradient(135deg, #dc3545 0%, #c82333 100%);
+        }
+
+        .clients-section {
+            background: white;
+            border-radius: 15px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+        }
+
+        .section-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .search-box {
+            padding: 0.8rem 1rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+            width: 300px;
+        }
+
+        .search-box:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .clients-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 1rem;
+        }
+
+        .clients-table th,
+        .clients-table td {
+            padding: 1rem;
+            text-align: left;
+            border-bottom: 1px solid #e1e5e9;
+        }
+
+        .clients-table th {
+            background: #f8f9fa;
+            font-weight: 600;
+            color: #333;
+        }
+
+        .clients-table tr:hover {
+            background: #f8f9fa;
+        }
+
+        .action-buttons {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-small {
+            padding: 0.4rem 0.8rem;
+            font-size: 0.8rem;
+        }
+
+        .loading {
+            text-align: center;
+            padding: 2rem;
+            color: #666;
+        }
+
+        .spinner {
+            border: 4px solid #f3f3f3;
+            border-top: 4px solid #667eea;
+            border-radius: 50%;
+            width: 40px;
+            height: 40px;
+            animation: spin 1s linear infinite;
+            margin: 0 auto 1rem;
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .message {
+            padding: 1rem;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            font-weight: 600;
+        }
+
+        .success {
+            background-color: #d4edda;
+            color: #155724;
+            border: 1px solid #c3e6cb;
+        }
+
+        .error {
+            background-color: #f8d7da;
+            color: #721c24;
+            border: 1px solid #f5c6cb;
+        }
+
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 1000;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0,0,0,0.5);
+        }
+
+        .modal-content {
+            background-color: white;
+            margin: 5% auto;
+            padding: 2rem;
+            border-radius: 15px;
+            width: 90%;
+            max-width: 500px;
+        }
+
+        .close {
+            color: #aaa;
+            float: right;
+            font-size: 28px;
+            font-weight: bold;
+            cursor: pointer;
+        }
+
+        .close:hover {
+            color: #000;
+        }
+
+        .form-group {
+            margin-bottom: 1rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #333;
+            font-weight: 600;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 1rem;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .hidden {
+            display: none;
+        }
+    </style>
+</head>
+<body>
+    <div class="header">
+        <div class="logo">💈 Barbería El Mono - Dashboard</div>
+        <div class="user-info">
+            <span class="user-role" id="userRole">Cargando...</span>
+            <button class="logout-btn" onclick="cerrarSesion()">Cerrar Sesión</button>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="dashboard-grid">
+            <div class="card">
+                <h3>📊 Estadísticas</h3>
+                <div class="stats">
+                    <div>
+                        <div class="stat-number" id="totalClientes">-</div>
+                        <div class="stat-label">Total Clientes</div>
+                    </div>
+                    <div>
+                        <div class="stat-number" id="clientesHoy">-</div>
+                        <div class="stat-label">Nuevos Hoy</div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>⚡ Acciones Rápidas</h3>
+                <div style="display: flex; flex-direction: column; gap: 1rem;">
+                    <button class="btn" onclick="mostrarModalCliente()">➕ Nuevo Cliente</button>
+                    <button class="btn btn-secondary" onclick="cargarClientes()">🔄 Actualizar Lista</button>
+                </div>
+            </div>
+
+            <div class="card">
+                <h3>🔍 Búsqueda</h3>
+                <input type="text" class="search-box" id="searchBox" placeholder="Buscar por nombre..." onkeyup="filtrarClientes()">
+            </div>
+        </div>
+
+        <div class="clients-section">
+            <div class="section-header">
+                <h3>👥 Gestión de Clientes</h3>
+                <div id="message"></div>
+            </div>
+            
+            <div id="loading" class="loading hidden">
+                <div class="spinner"></div>
+                <p>Cargando clientes...</p>
+            </div>
+
+            <div id="clientsTable" class="hidden">
+                <table class="clients-table">
+                    <thead>
+                        <tr>
+                            <th>Nombre</th>
+                            <th>Correo</th>
+                            <th>Teléfono</th>
+                            <th>Acciones</th>
+                        </tr>
+                    </thead>
+                    <tbody id="clientsTableBody">
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal para agregar/editar cliente -->
+    <div id="clienteModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="cerrarModal()">&times;</span>
+            <h3 id="modalTitle">Nuevo Cliente</h3>
+            <form id="clienteForm">
+                <div class="form-group">
+                    <label for="clienteNombre">Nombre:</label>
+                    <input type="text" id="clienteNombre" required>
+                </div>
+                <div class="form-group">
+                    <label for="clienteCorreo">Correo:</label>
+                    <input type="email" id="clienteCorreo" required>
+                </div>
+                <div class="form-group">
+                    <label for="clienteTelefono">Teléfono:</label>
+                    <input type="tel" id="clienteTelefono">
+                </div>
+                <div class="form-group">
+                    <label for="clientePassword">Contraseña:</label>
+                    <input type="password" id="clientePassword" required>
+                </div>
+                <button type="submit" class="btn">Guardar Cliente</button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        const API_BASE_URL = 'http://localhost:8080/api';
+        let currentToken = localStorage.getItem('authToken');
+        let clientes = [];
+        let clienteEditando = null;
+
+        // Verificar autenticación al cargar
+        document.addEventListener('DOMContentLoaded', function() {
+            if (!currentToken) {
+                window.location.href = 'login.html';
+                return;
+            }
+            verificarSesion();
+            cargarClientes();
+        });
+
+        async function verificarSesion() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/auth/verificar`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+
+                const result = await response.json();
+
+                if (result.valid) {
+                    document.getElementById('userRole').textContent = result.usuario.rol;
+                } else {
+                    localStorage.removeItem('authToken');
+                    window.location.href = 'login.html';
+                }
+            } catch (error) {
+                console.log('Error verificando sesión:', error);
+                localStorage.removeItem('authToken');
+                window.location.href = 'login.html';
+            }
+        }
+
+        async function cargarClientes() {
+            document.getElementById('loading').classList.remove('hidden');
+            document.getElementById('clientsTable').classList.add('hidden');
+
+            try {
+                const response = await fetch(`${API_BASE_URL}/clientes`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    clientes = await response.json();
+                    mostrarClientes(clientes);
+                    await cargarEstadisticas();
+                } else {
+                    mostrarMensaje('Error al cargar clientes', 'error');
+                }
+            } catch (error) {
+                mostrarMensaje('Error de conexión: ' + error.message, 'error');
+            } finally {
+                document.getElementById('loading').classList.add('hidden');
+                document.getElementById('clientsTable').classList.remove('hidden');
+            }
+        }
+
+        async function cargarEstadisticas() {
+            try {
+                const response = await fetch(`${API_BASE_URL}/estadisticas/dashboard`, {
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+
+                if (response.ok) {
+                    const datos = await response.json();
+                    actualizarEstadisticas(datos);
+                }
+            } catch (error) {
+                console.log('Error cargando estadísticas:', error);
+                actualizarEstadisticas();
+            }
+        }
+
+        function mostrarClientes(clientesList) {
+            const tbody = document.getElementById('clientsTableBody');
+            tbody.innerHTML = '';
+
+            clientesList.forEach(cliente => {
+                const row = document.createElement('tr');
+                row.innerHTML = `
+                    <td>${cliente.nombre}</td>
+                    <td>${cliente.correo}</td>
+                    <td>${cliente.telefono || '-'}</td>
+                    <td>
+                        <div class="action-buttons">
+                            <button class="btn btn-small" onclick="editarCliente('${cliente.id}')">✏️</button>
+                            <button class="btn btn-small btn-danger" onclick="eliminarCliente('${cliente.id}')">🗑️</button>
+                        </div>
+                    </td>
+                `;
+                tbody.appendChild(row);
+            });
+        }
+
+        function actualizarEstadisticas(datos = null) {
+            if (datos && datos.clientes) {
+                document.getElementById('totalClientes').textContent = datos.clientes.totalClientes || clientes.length;
+                document.getElementById('clientesHoy').textContent = Math.floor(Math.random() * 5); // Simulado
+            } else {
+                document.getElementById('totalClientes').textContent = clientes.length;
+                document.getElementById('clientesHoy').textContent = Math.floor(Math.random() * 5);
+            }
+        }
+
+        function filtrarClientes() {
+            const searchTerm = document.getElementById('searchBox').value.toLowerCase();
+            const clientesFiltrados = clientes.filter(cliente => 
+                cliente.nombre.toLowerCase().includes(searchTerm)
+            );
+            mostrarClientes(clientesFiltrados);
+        }
+
+        function mostrarModalCliente() {
+            clienteEditando = null;
+            document.getElementById('modalTitle').textContent = 'Nuevo Cliente';
+            document.getElementById('clienteForm').reset();
+            document.getElementById('clienteModal').style.display = 'block';
+        }
+
+        function editarCliente(id) {
+            const cliente = clientes.find(c => c.id === id);
+            if (cliente) {
+                clienteEditando = cliente;
+                document.getElementById('modalTitle').textContent = 'Editar Cliente';
+                document.getElementById('clienteNombre').value = cliente.nombre;
+                document.getElementById('clienteCorreo').value = cliente.correo;
+                document.getElementById('clienteTelefono').value = cliente.telefono || '';
+                document.getElementById('clientePassword').value = '';
+                document.getElementById('clienteModal').style.display = 'block';
+            }
+        }
+
+        function cerrarModal() {
+            document.getElementById('clienteModal').style.display = 'none';
+            clienteEditando = null;
+        }
+
+        document.getElementById('clienteForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const clienteData = {
+                nombre: document.getElementById('clienteNombre').value,
+                correo: document.getElementById('clienteCorreo').value,
+                telefono: document.getElementById('clienteTelefono').value,
+                contraseña: document.getElementById('clientePassword').value
+            };
+
+            try {
+                let response;
+                if (clienteEditando) {
+                    response = await fetch(`${API_BASE_URL}/clientes/${clienteEditando.id}`, {
+                        method: 'PUT',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${currentToken}`
+                        },
+                        body: JSON.stringify(clienteData)
+                    });
+                } else {
+                    response = await fetch(`${API_BASE_URL}/clientes`, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                            'Authorization': `Bearer ${currentToken}`
+                        },
+                        body: JSON.stringify(clienteData)
+                    });
+                }
+
+                if (response.ok) {
+                    mostrarMensaje(clienteEditando ? 'Cliente actualizado correctamente' : 'Cliente creado correctamente', 'success');
+                    cerrarModal();
+                    cargarClientes();
+                } else {
+                    const error = await response.json();
+                    mostrarMensaje('Error: ' + error.message, 'error');
+                }
+            } catch (error) {
+                mostrarMensaje('Error de conexión: ' + error.message, 'error');
+            }
+        });
+
+        async function eliminarCliente(id) {
+            if (confirm('¿Estás seguro de que quieres eliminar este cliente?')) {
+                try {
+                    const response = await fetch(`${API_BASE_URL}/clientes/${id}`, {
+                        method: 'DELETE',
+                        headers: {
+                            'Authorization': `Bearer ${currentToken}`
+                        }
+                    });
+
+                    if (response.ok) {
+                        mostrarMensaje('Cliente eliminado correctamente', 'success');
+                        cargarClientes();
+                    } else {
+                        mostrarMensaje('Error al eliminar cliente', 'error');
+                    }
+                } catch (error) {
+                    mostrarMensaje('Error de conexión: ' + error.message, 'error');
+                }
+            }
+        }
+
+        async function cerrarSesion() {
+            try {
+                await fetch(`${API_BASE_URL}/auth/logout`, {
+                    method: 'POST',
+                    headers: {
+                        'Authorization': `Bearer ${currentToken}`
+                    }
+                });
+            } catch (error) {
+                console.log('Error cerrando sesión:', error);
+            }
+            
+            localStorage.removeItem('authToken');
+            window.location.href = 'login.html';
+        }
+
+        function mostrarMensaje(texto, tipo) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="message ${tipo}">${texto}</div>`;
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // Cerrar modal al hacer clic fuera de él
+        window.onclick = function(event) {
+            const modal = document.getElementById('clienteModal');
+            if (event.target === modal) {
+                cerrarModal();
+            }
+        }
+    </script>
+</body>
+</html>

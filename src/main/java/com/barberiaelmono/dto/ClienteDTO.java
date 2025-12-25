@@ -1,51 +1,66 @@
 package com.barberiaelmono.dto;
 
-import jakarta.validation.constraints.NotNull;
 import com.barberiaelmono.entity.Cliente;
-import com.fasterxml.jackson.annotation.JsonProperty;
+import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.NotBlank;
+import jakarta.validation.constraints.Size;
 
 public class ClienteDTO {
 
-    private Integer id;
+    private String id;
 
-    @NotNull
-    @JsonProperty("nombre")
+    @NotBlank(message = "El nombre no puede estar vacío")
     private String nombre;
 
-    @NotNull
-    @JsonProperty("telefono")
+    @NotBlank(message = "El teléfono no puede estar vacío")
+    @Size(min = 7, max = 15, message = "El teléfono debe tener entre 7 y 15 caracteres")
     private String telefono;
+
+    @NotBlank(message = "El correo no puede estar vacío")
+    @Email(message = "El correo debe tener un formato válido")
+    private String correo;
+
+    @NotBlank(message = "La contraseña no puede estar vacía")
+    @Size(min = 6, message = "La contraseña debe tener al menos 6 caracteres")
+    private String contraseña;
 
     // Constructor vacío requerido por Spring
     public ClienteDTO() {}
 
     // Constructor completo
-    public ClienteDTO(Integer id, String nombre, String telefono) {
+    public ClienteDTO(String id, String nombre, String telefono, String correo, String contraseña) {
         this.id = id;
         this.nombre = nombre;
         this.telefono = telefono;
+        this.correo = correo;
+        this.contraseña = contraseña;
     }
 
     // Constructor sin ID (para registrar)
-    public ClienteDTO(String nombre, String telefono) {
+    public ClienteDTO(String nombre, String telefono, String correo, String contraseña) {
         this.nombre = nombre;
         this.telefono = telefono;
+        this.correo = correo;
+        this.contraseña = contraseña;
     }
 
-    // Conversión desde entidad
-    public static ClienteDTO desdeEntidad(Cliente Cliente) {
+    // Método de conversión desde entidad
+    public static ClienteDTO desdeEntidad(Cliente cliente) {
         return new ClienteDTO(
-                Cliente.getId(),
-                Cliente.getNombre(),
-                Cliente.getTelefono());
+                cliente.getId(),
+                cliente.getNombre(),
+                cliente.getTelefono(),
+                cliente.getCorreo(),
+                cliente.getContraseña()
+        );
     }
 
     // Getters y setters
-    public Integer getId() {
+    public String getId() {
         return id;
     }
 
-    public void setId(Integer id) {
+    public void setId(String id) {
         this.id = id;
     }
 
@@ -65,12 +80,30 @@ public class ClienteDTO {
         this.telefono = telefono;
     }
 
+    public String getCorreo() {
+        return correo;
+    }
+
+    public void setCorreo(String correo) {
+        this.correo = correo;
+    }
+
+    public String getContraseña() {
+        return contraseña;
+    }
+
+    public void setContraseña(String contraseña) {
+        this.contraseña = contraseña;
+    }
+
     @Override
     public String toString() {
         return "ClienteDTO{" +
                 "id=" + id +
                 ", nombre='" + nombre + '\'' +
                 ", telefono='" + telefono + '\'' +
+                ", correo='" + correo + '\'' +
+                ", contraseña='" + contraseña + '\'' +
                 '}';
     }
-} 
+}
